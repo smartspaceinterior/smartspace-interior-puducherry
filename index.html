@@ -95,7 +95,45 @@ footer{background:#0b140e;color:#d8efc2;padding:54px 20px;text-align:center}foot
 <p><b>How to get quotation?</b><br><span style="color:#5b6a5f">Fill the quotation form or WhatsApp 9840482465 with your work details.</span></p>
 <p style="margin-top:14px"><b>Where is your service?</b><br><span style="color:#5b6a5f">Puducherry and nearby areas.</span></p>
 <p style="margin-top:14px"><b>What work do you do?</b><br><span style="color:#5b6a5f">Modular kitchen, wardrobe, bedroom, TV unit, hall, bathroom design and shop interior.</span></p>
-</div></div></section><section class="quote" id="quotation"><div class="wrap reveal">
+</div></div></section><section id="reviews" style="background:#fff"><div class="wrap reveal">
+<div class="kicker">CLIENT REVIEWS</div><h2>Client Reviews ⭐</h2>
+<p class="sub">Work mudinja client review podalam. Unga review inga theriyum, WhatsApp-layum engaluku varum.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px" class="reviewgrid">
+<form onsubmit="submitReview(event)" style="box-shadow:0 16px 40px rgba(20,40,25,.12)">
+<label>Your Name</label><input id="rname" placeholder="Your name" required>
+<label>Work Done</label><select id="rwork"><option>Modular Kitchen</option><option>Bedroom &amp; Wardrobe</option><option>TV Unit &amp; Living</option><option>Shop Interior</option><option>Full Home Interior</option><option>Other</option></select>
+<label>Your Rating</label>
+<div id="stars" style="font-size:38px;letter-spacing:6px;cursor:pointer;color:#d8d8d8"><span onclick="setStars(1)">★</span><span onclick="setStars(2)">★</span><span onclick="setStars(3)">★</span><span onclick="setStars(4)">★</span><span onclick="setStars(5)">★</span></div>
+<label>Your Review</label><textarea id="rtext" placeholder="Work eppadi irundhuchu? Quality, finishing, time..." required></textarea>
+<button class="btn" style="width:100%;margin-top:20px;font-size:17px" type="submit">⭐ Post Review</button>
+<p style="color:#5b6a5f;text-align:center;margin-top:10px">Review post aagum + WhatsApp 9840482465-ku varum</p>
+</form>
+<div><div id="reviewSummary" style="background:#eef3e8;border-radius:20px;padding:22px;font-weight:800;font-size:20px">⭐ Be the first to review</div>
+<div id="reviewList" style="display:grid;gap:14px;margin-top:16px"></div></div>
+</div></div>
+<style>@media(max-width:800px){.reviewgrid{grid-template-columns:1fr!important}}</style>
+<script>
+let rating=5;
+function setStars(n){rating=n;document.querySelectorAll('#stars span').forEach((el,i)=>el.style.color=i<n?'#f5a623':'#d8d8d8');}
+setStars(5);
+function loadReviews(){let list=[];try{list=JSON.parse(localStorage.getItem('smartreviews')||'[]')}catch(e){}
+let box=document.getElementById('reviewList');box.innerHTML='';
+if(!list.length){document.getElementById('reviewSummary').textContent='⭐ Be the first to review';return;}
+let avg=(list.reduce((a,r)=>a+r.rating,0)/list.length).toFixed(1);
+document.getElementById('reviewSummary').textContent='⭐ '+avg+' / 5 · '+list.length+' review'+(list.length>1?'s':'');
+list.slice().reverse().forEach(r=>{let d=document.createElement('div');d.style.cssText='background:#f7f5ef;border-radius:18px;padding:18px';
+d.innerHTML='<div style="color:#f5a623;font-size:20px">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</div><p style="margin:8px 0"></p><b></b> <span style="color:#5b6a5f"></span>';
+d.querySelector('p').textContent=r.text;d.querySelector('b').textContent=r.name;d.querySelector('span').textContent='· '+r.work;box.appendChild(d);});}
+function submitReview(e){e.preventDefault();
+let r={name:document.getElementById('rname').value,work:document.getElementById('rwork').value,rating:rating,text:document.getElementById('rtext').value};
+let list=[];try{list=JSON.parse(localStorage.getItem('smartreviews')||'[]')}catch(err){}
+list.push(r);try{localStorage.setItem('smartreviews',JSON.stringify(list))}catch(err){}
+loadReviews();
+let t='Hi Smart Space Interior, my review:%0A%0AName: '+encodeURIComponent(r.name)+'%0AWork: '+encodeURIComponent(r.work)+'%0ARating: '+r.rating+' stars%0AReview: '+encodeURIComponent(r.text);
+window.open('https://wa.me/919840482465?text='+t,'_blank');
+e.target.reset();setStars(5);alert('Thank you! Your review is posted ⭐');}
+loadReviews();
+</script></section><section class="quote" id="quotation"><div class="wrap reveal">
 <div><div class="kicker" style="color:#cfe3b8">GET QUOTATION</div><h2>Tell Us Your Space,<br>We Reply on WhatsApp</h2>
 <p>Fill this small form. Your details open directly in WhatsApp to our number — no waiting, no confusion.</p>
 <div class="contactcard"><div>📍 Location</div><b>Puducherry</b><div style="margin-top:16px">📞 Call / WhatsApp</div><b>9840482465</b>
